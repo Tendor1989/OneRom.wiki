@@ -1,1 +1,2 @@
-Welcome to the OneRom wiki!
+Bien venido a la libreria de One rom.
+[[One Rom]]
