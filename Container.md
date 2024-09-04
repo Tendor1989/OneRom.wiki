@@ -4,7 +4,7 @@ Cierto es que ya se pueden crear etiquetas en javascript, solo que termina siend
 
 Por ejemplo si intentamos realizar un input con javascript vanilla agregandole un id y valor posterior a esto pintarlo en el body.
 
-**[[Tips and tricks|Tip]]: En la consola del explorador se puede colocar los códigos proporcionados y asi realizar pruebas, siempre y cuando se importe la librería.**
+**[[Tips and tricks]]: En la consola del explorador se puede colocar los códigos proporcionados y asi realizar pruebas, siempre y cuando se importe la librería.**
 
 ```javascript
 var input =document.createElement("input");
