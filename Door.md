@@ -56,3 +56,38 @@ console.log(Door.Nombre);//El resultado sera el input con el x-value Nombre
 console.log(Door.Sexo);//El resultado sera el input con el x-value Sexo
 MultiGetControls=false;//Se tiene que desactivar para que door pueda acceder a los valores y no a los controles.
 ```
+
+## Estructuras del x-value
+
+El nombre del [[Atributos especiales|x-value]] puede crear estructuras dentro de Door:
+
+```html
+<input x-value="Dir.Nombre" />      <!-- Door.Dir.Nombre -->
+<input x-value="Dir[0].Nombre" />   <!-- arreglos: Dir[0] = objeto, Dir[1] = otro objeto... -->
+```
+
+## Comportamiento por tipo de control
+
++ **text/textarea/number/etc**: el valor del input.
++ **select**: el valor de la opcion seleccionada. Con `multiple`, un arreglo de valores.
++ **radio**: el valor de la opcion marcada (busca entre todos los controles con el mismo x-value).
++ **checkbox**: booleano (checked).
++ **file**: el objeto `.files` del input.
++ El string "null" o "undefined" se convierte a null en Door.
+
+## Escribir en el Door
+
+Asignar a una propiedad del [[Atributos especiales|Door]] escribe el control correspondiente automaticamente:
+
+```javascript
+Door.Nombre = "Armando";  // actualiza el input con x-value="Nombre"
+Door.Sexo = "H";          // marca el radio con value="H"
+```
+
+## Debug
+
+```javascript
+Debug = true;
+```
+
+Con Debug activo la consola muestra el [[Door]] tras cada cambio y reporta errores como controles inexistentes.

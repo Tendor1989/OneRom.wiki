@@ -106,3 +106,26 @@ En el siguiente codigo de ejemplo muestra las funcionalidades de los atributos e
 
 </html>
 ```
+
+### Atributos entre corchetes
+
+Un atributo entre corchetes programa el elemento de forma reactiva, y tras la primera evaluacion se elimina del html. Con `x-value` define el vinculo con el [[Door]]; sin el, programa el elemento directamente.
+
+```html
+<input x-value="Nombre" [placeholder]="'Escribe aqui'" />
+<div [style]="'color: red'"></div>
+```
+
+Los nombres con guiones se convierten a camelCase (`[max-length]` -> maxLength). En los [[Container]] y [[RoomJSX]] las mismas claves entre corchetes funcionan dentro de objectsHtml/Properties.
+
+### Interpolacion de texto {{...}}
+
+Dentro de un componente, un texto con `{{ codigo }}` se ejecuta como javascript y su resultado forma el texto:
+
+```html
+<body x-component="formulario" x-start="main();">
+    <p>Bienvenido {{Door.Nombre}}</p>
+</body>
+```
+
+Si cambia el valor observado, el texto se repinta.

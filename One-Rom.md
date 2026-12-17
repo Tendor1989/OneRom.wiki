@@ -18,3 +18,4 @@ Indice:
 + [[Navegacion Ajax]].
 + [[GUI]].
 + [[Metodos utiles]].
++ [[Tips and tricks]].

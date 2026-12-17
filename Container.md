@@ -47,8 +47,25 @@ Como podemos ver el Content del Container puede resibir los siguiente datos:
 + Otro Container ( esto de forma recursiva hasta el infinito).
 + Un arreglo (arreglo con string o Container's).
 
+## Metodos
+
++ **Write(Element, position = "beforeend")**: pinta el container en el selector o elemento indicado. `position` acepta beforeend (dentro al final), afterbegin (dentro al inicio), afterend (despues del elemento) y beforebegin (antes del elemento). Si el selector no existe lanza un error.
++ **Html()**: devuelve el outerHTML del container.
++ **ReFresh(IsContent = false)**: repinta el dom desde el container; con true vacia y reconstruye el contenido.
+
+Si Type es cadena vacia el container actua como fragmento: sus hijos se insertan sin etiqueta envoltura.
+
+## Reactividad
+
+El Container observa su Content y sus objectsHtml: cualquier cambio repinta el dom automaticamente (un push al arreglo Content agrega el elemento nuevo al final del dom). Lo mismo aplica a las propiedades internas de objectsHtml.
+
+```javascript
+var div = new Container([], "div");
+div.Write("body");
+div.Content.push("texto nuevo"); // aparece en el dom sin repintar a mano
+```
 
 Ahora nos enfocaremos en elementos relaiconado con el Container.
-+ [[Helpers]].
-+ [[Bindings]].
++ Los helpers de controles (HInput, HButton, HTabla, etc.) viven en [[Room]].Helpers.
++ Los bindings (atributos entre corchetes y {{...}}) estan en [[Atributos especiales]].
 + [[RoomJSX]].
